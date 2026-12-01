@@ -906,3 +906,92 @@ function introLetters(){
   var el=$("introLogo"); el.innerHTML="";
   "NoelKit".split("").forEach(function(ch,i){
     var s=document.createElement("span");
+    s.textContent=ch; s.style.animationDelay=(i*0.09)+"s";
+    el.appendChild(s);
+  });
+}
+function snow(){
+  var cv=$("snow"); if(!cv || !cv.getContext) return;
+  var ctx=cv.getContext("2d"); if(!ctx) return;
+  var W=cv.width=cv.offsetWidth, H=cv.height=cv.offsetHeight;
+  var flakes=[];
+  for(var i=0;i<70;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,o:.3+Math.random()*.6});
+  var t0=Date.now();
+  (function loop(){
+    var intro=$("intro"); if(!intro || intro.classList.contains("hide")) return;
+    ctx.clearRect(0,0,W,H);
+    flakes.forEach(function(f){
+      f.y+=f.s; f.x+=Math.sin((Date.now()-t0)/900+f.r)*.3;
+      if(f.y>H){ f.y=-4; f.x=Math.random()*W; }
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fillStyle="rgba(232,193,110,"+f.o+")"; ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+}
+function hideIntro(){
+  var intro=$("intro");
+  if(!intro || intro.classList.contains("hide")) return;
+  intro.classList.add("hide");
+  setTimeout(function(){ if(intro.parentNode) intro.parentNode.removeChild(intro); },700);
+  if(!S.coachDone) setTimeout(showCoach, 500);
+}
+function runIntro(){
+  introLetters();
+  var total=S.seenIntro?1200:3800, start=Date.now();
+  snow();
+  var iv=setInterval(function(){
+    var p=Math.min(100, (Date.now()-start)/total*100);
+    $("introBar").style.width=p+"%";
+    if(p>=100){ clearInterval(iv); hideIntro(); }
+  },60);
+  var skip=function(e){ if(e) e.stopPropagation(); clearInterval(iv); S.seenIntro=true; save(); hideIntro(); };
+  $("intro").addEventListener("click",skip);
+  $("introSkip").addEventListener("click",skip);
+  $("intro").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "||e.key==="Escape"){ e.preventDefault(); skip(); } });
+  setTimeout(function(){ S.seenIntro=true; save(); },1000);
+}
+
+/* ================= coach ================= */
+var coachStep=0;
+function showCoach(){
+  coachStep=0; renderCoach(); $("coachModal").classList.add("show");
+}
+function renderCoach(){
+  var c=COACH[coachStep];
+  $("coachTitle").textContent=c.t;
+  $("coachBody").textContent=c.b;
+  var dots=$("coachDots"); dots.innerHTML="";
+  COACH.forEach(function(_,i){
+    var d=document.createElement("i"); if(i===coachStep) d.className="on"; dots.appendChild(d);
+  });
+  $("coachNextBtn").textContent=(coachStep===COACH.length-1)?"Start planning":"Next";
+}
+function closeCoach(done){
+  $("coachModal").classList.remove("show");
+  if(done){ S.coachDone=true; save(); }
+}
+
+/* ================= summary / copy ================= */
+function summaryText(){
+  var lines=[];
+  lines.push("My Christmas 2026 — NoelKit summary");
+  lines.push("Christmas Day: Friday 25 December 2026 ("+Math.max(0,Math.ceil((XMAS-new Date())/86400000))+" days away)");
+  lines.push("Advent: "+doorsDone()+" of 24 doors done");
+  lines.push("Gifts ("+S.gifts.length+"): ");
+  S.gifts.forEach(function(g){ lines.push(" - "+g.who+": "+g.idea+" — "+inr(g.price)+" ("+STATUS_LABEL[g.status]+")"); });
+  lines.push("Dinner for "+S.menu.guests+": "+COURSES.map(function(c){ return c.dishes[S.menu.picks[c.id]].n; }).join(", ")+" — est. "+inr(dinnerCost()));
+  lines.push("Decor done: "+S.decor.filter(function(d){return d.done;}).length+" of "+S.decor.length+" — spent "+inr(decorSpent()));
+  lines.push("Guests: "+(S.guests.map(function(g){ return g.name+" ("+(g.brings||"—")+")"; }).join(", ")||"none yet"));
+  lines.push("Budget: spent "+inr(totalSpent())+" of "+inr(S.budgetTotal));
+  return lines.join("\n");
+}
+function copyText(txt,msg){
+  function done(){ toast(msg||"Copied."); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){ fallbackCopy(txt); done(); });
+  } else { fallbackCopy(txt); done(); }
+}
+function fallbackCopy(txt){
+  var ta=document.createElement("textarea");
+  ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
