@@ -823,3 +823,86 @@ function renderCarols(){
       } else { toast("Speech is not available in this browser."); }
     });
     var right=document.createElement("span");
+    right.style.display="flex"; right.style.gap="8px"; right.style.alignItems="center";
+    right.appendChild(tag); right.appendChild(sp);
+    row.appendChild(right);
+    box.appendChild(row);
+  });
+}
+
+/* ================= budget ================= */
+function renderBudget(){
+  $("totalBudget").value=S.budgetTotal;
+  $("partySpend").value=S.partySpend||0;
+  var spent=totalSpent(), total=S.budgetTotal||1;
+  var pct=Math.min(100, Math.round(spent/total*100));
+  $("budgetRing").style.strokeDashoffset=(578*(1-pct/100)).toFixed(1);
+  $("budgetPct").textContent=pct+"%";
+  $("budgetSpentLine").textContent=inr(spent)+" of "+inr(S.budgetTotal);
+  $("budgetLeftLine").textContent=(spent<=S.budgetTotal)? inr(S.budgetTotal-spent)+" left" : inr(spent-S.budgetTotal)+" over budget — trim a gift or two";
+  var cats=[
+    {label:"Gifts", alloc:S.budgetCats.gifts, spent:giftSpent()},
+    {label:"Decor", alloc:S.budgetCats.decor, spent:decorSpent()},
+    {label:"Food (dinner estimate)", alloc:S.budgetCats.food, spent:dinnerCost()},
+    {label:"Party", alloc:S.budgetCats.party, spent:S.partySpend||0}
+  ];
+  var box=$("budgetCats"); box.innerHTML="";
+  cats.forEach(function(c){
+    var p=c.alloc?Math.min(100,Math.round(c.spent/c.alloc*100)):0;
+    var div=document.createElement("div");
+    div.className="bcat";
+    div.innerHTML='<div class="top"><span>'+esc(c.label)+'</span><span>'+inr(c.spent)+' / '+inr(c.alloc)+'</span></div><div class="bar"><i class="'+(c.spent>c.alloc?"over":"")+'" style="width:'+p+'%"></i></div><p>'+(c.spent>c.alloc?"Over by "+inr(c.spent-c.alloc)+". Consider moving money from another category.":"On track — "+inr(c.alloc-c.spent)+" left in this pot.")+'</p>';
+    box.appendChild(div);
+  });
+}
+
+/* ================= guides / cards / stats ================= */
+function renderGuides(){
+  var g=$("guideGrid"); g.innerHTML="";
+  GUIDES.forEach(function(gd){
+    var el=document.createElement("article");
+    el.className="card guide"; el.tabIndex=0;
+    el.innerHTML='<h3>'+esc(gd.t)+'</h3><p>'+esc(gd.s)+'</p><div class="more">'+esc(gd.m)+'</div><span class="tap">Tap to read more</span>';
+    var toggle=function(){ el.classList.toggle("open"); };
+    el.addEventListener("click",toggle);
+    el.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } });
+    g.appendChild(el);
+  });
+}
+function renderCards(){
+  var chips=$("cardChips"); chips.innerHTML="";
+  CARD_MSGS.forEach(function(m,i){
+    var ch=document.createElement("button");
+    ch.type="button"; ch.className="chip"+(S.cardIdx===i?" on":""); ch.textContent="Message "+(i+1);
+    ch.addEventListener("click",function(){ S.cardIdx=i; save(); renderCards(); });
+    chips.appendChild(ch);
+  });
+  $("cardText").textContent="“"+CARD_MSGS[S.cardIdx]+"”";
+}
+function renderStats(){
+  var dd=doorsDone();
+  $("stDoors").textContent=dd+" / 24";
+  $("stDoorsBar").style.width=(dd/24*100)+"%";
+  var gb=S.gifts.filter(function(g){ return g.status!=="idea"; }).length;
+  $("stGifts").textContent=gb+" / "+S.gifts.length;
+  $("stGiftsBar").style.width=(S.gifts.length?gb/S.gifts.length*100:0)+"%";
+  var dc=S.decor.filter(function(d){ return d.done; }).length;
+  $("stDecor").textContent=dc+" / "+S.decor.length;
+  $("stDecorBar").style.width=(S.decor.length?dc/S.decor.length*100:0)+"%";
+  $("stSpend").textContent=inr(totalSpent());
+  $("stBudget").textContent=inr(S.budgetTotal);
+  $("stSpendBar").style.width=Math.min(100,totalSpent()/(S.budgetTotal||1)*100)+"%";
+}
+function renderAll(){
+  renderDoors(); renderSales(); renderGifts(); renderMenu(); renderShop();
+  renderDecor(); renderParty(); renderCarols(); renderBudget(); renderGuides();
+  renderCards(); renderStats(); tick();
+}
+</script>
+<script>
+"use strict";
+/* ================= intro ================= */
+function introLetters(){
+  var el=$("introLogo"); el.innerHTML="";
+  "NoelKit".split("").forEach(function(ch,i){
+    var s=document.createElement("span");
