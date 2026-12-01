@@ -652,3 +652,89 @@ function tick(){
     return;
   }
   var s=Math.floor(diff/1000);
+  $("cdD").textContent=Math.floor(s/86400);
+  $("cdH").textContent=String(Math.floor(s%86400/3600)).padStart(2,"0");
+  $("cdM").textContent=String(Math.floor(s%3600/60)).padStart(2,"0");
+  $("cdS").textContent=String(s%60).padStart(2,"0");
+}
+
+/* ================= advent ================= */
+function renderDoors(){
+  var today=dayNow();
+  var grid=$("doorGrid"); grid.innerHTML="";
+  DOORS.forEach(function(dr){
+    var b=document.createElement("button");
+    b.type="button"; b.className="door"; b.setAttribute("role","listitem");
+    var opened=!!S.doors[dr.d], locked=!doorUnlocked(dr.d);
+    if(opened) b.classList.add("opened");
+    if(locked) b.classList.add("locked");
+    if(dr.d===today && !locked) b.classList.add("today");
+    b.disabled=locked;
+    b.innerHTML="<b>"+dr.d+"</b><span>"+(opened?"Done":(locked?"Opens "+dr.d+" Dec":"Today's job"))+"</span>";
+    b.setAttribute("aria-label","Day "+dr.d+": "+esc(dr.t)+(locked?" (locked until "+dr.d+" December)":""));
+    b.addEventListener("click",function(){ openDoor(dr); });
+    grid.appendChild(b);
+  });
+  var done=doorsDone();
+  $("doorCount").textContent=done+" of 24 doors";
+  $("doorRing").style.strokeDashoffset=(163.4*(1-done/24)).toFixed(1);
+  var n=new Date();
+  $("todayLabel").textContent=n.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+var currentDoor=null;
+function openDoor(dr){
+  currentDoor=dr;
+  $("doorKicker").textContent="Day "+dr.d+" · "+dr.d+" December";
+  $("doorTitle").textContent=dr.t;
+  $("doorBody").textContent=dr.b;
+  $("doorDoneBtn").textContent=S.doors[dr.d] ? "Already done — tap to undo" : "Mark done";
+  $("doorModal").classList.add("show");
+}
+
+/* ================= sale radar ================= */
+function renderSales(){
+  var r=$("saleRadar"); r.innerHTML="";
+  SALES.forEach(function(s){
+    var el=document.createElement("article");
+    el.className="card sale";
+    el.innerHTML='<span class="pill '+s.tagCls+'">'+esc(s.tag)+'</span><div class="store" style="margin-top:10px">'+esc(s.store)+'</div><div class="dates">'+esc(s.dates)+'</div><p>'+esc(s.text)+'</p>';
+    r.appendChild(el);
+  });
+}
+
+/* ================= gifts ================= */
+var STATUSES=["idea","bought","wrapped","tree"];
+var STATUS_LABEL={idea:"Idea",bought:"Bought",wrapped:"Wrapped",tree:"Under the tree"};
+function renderGifts(){
+  var list=$("giftList"); list.innerHTML="";
+  if(!S.gifts.length){
+    list.innerHTML='<div class="card pad"><p class="muted">No gifts yet. Add the first person above — even “not decided yet” counts as a plan.</p></div>';
+  }
+  S.gifts.forEach(function(g){
+    var row=document.createElement("div");
+    row.className="card row";
+    row.innerHTML='<div class="grow"><b>'+esc(g.who)+' — '+esc(g.idea)+'</b><p>'+inr(g.price)+' · '+esc(STATUS_LABEL[g.status])+'</p></div>';
+    var st=document.createElement("button");
+    st.type="button"; st.className="status "+(g.status==="idea"?"":g.status); st.textContent=STATUS_LABEL[g.status];
+    st.title="Tap to move to the next status";
+    st.addEventListener("click",function(){
+      var i=STATUSES.indexOf(g.status);
+      g.status=STATUSES[(i+1)%STATUSES.length];
+      save(); renderAll();
+    });
+    var del=document.createElement("button");
+    del.type="button"; del.className="iconbtn"; del.setAttribute("aria-label","Delete gift for "+g.who);
+    del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M9 7V5h6v2m-8 0l1 13h8l1-13"/></svg>';
+    del.addEventListener("click",function(){
+      S.gifts=S.gifts.filter(function(x){ return x.id!==g.id; });
+      save(); renderAll(); toast("Gift removed.");
+    });
+    row.appendChild(st); row.appendChild(del);
+    list.appendChild(row);
+  });
+  $("giftTotalPill").textContent=inr(giftPlanned())+" planned · "+inr(giftSpent())+" spent";
+}
+
+/* ================= dinner ================= */
+function renderMenu(){
+  $("guestCount").textContent=S.menu.guests;
