@@ -283,3 +283,52 @@ footer b{color:var(--ink2)}
 </section>
 
 <!-- Stats -->
+<section class="wrap">
+  <div class="stats">
+    <div class="card stat"><b id="stDoors">0 / 24</b><span>Advent doors opened</span><div class="bar"><i id="stDoorsBar" style="width:0%"></i></div></div>
+    <div class="card stat"><b id="stGifts">0 / 0</b><span>Gifts bought or wrapped</span><div class="bar"><i id="stGiftsBar" style="width:0%"></i></div></div>
+    <div class="card stat"><b id="stDecor">0 / 0</b><span>Decor jobs done</span><div class="bar"><i id="stDecorBar" style="width:0%"></i></div></div>
+    <div class="card stat"><b id="stSpend">₹0</b><span>Spent of <span id="stBudget">₹15,000</span></span><div class="bar"><i id="stSpendBar" style="width:0%"></i></div></div>
+  </div>
+</section>
+
+<!-- Advent -->
+<section class="sec wrap" id="advent">
+  <div class="sec-head"><div><div class="kicker">1 – 24 December</div><h2>The advent calendar</h2><p>One small job a day, so nothing piles up in the last week. A door opens on its day — tap it to see the job, then mark it done.</p></div></div>
+  <div class="advent-note">
+    <div class="ringwrap">
+      <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="26"></circle><circle class="fg" id="doorRing" cx="32" cy="32" r="26" stroke-dasharray="163.4" stroke-dashoffset="163.4"></circle></svg>
+      <div><b id="doorCount">0 of 24 doors</b><div class="small muted">Doors open on their day. Today is <b id="todayLabel">—</b>.</div></div>
+    </div>
+    <button class="btn ghost sm" id="openTodayBtn" type="button">Open today's door</button>
+  </div>
+  <div class="doors" id="doorGrid" role="list" aria-label="Advent doors"></div>
+  <p class="helper">Tip: doors for days that have passed stay open — catch up whenever you like. Everything you mark is saved on this device.</p>
+</section>
+
+<!-- Sale radar -->
+<section class="sec wrap" id="sales">
+  <div class="sec-head"><div><div class="kicker">December sale season</div><h2>The sale radar</h2><p>Which December sales are real, when they run, and what to actually buy in each. Dates checked on 1 Dec 2026 from each store's own pages — sales move, so check the store before you pay.</p></div><span class="pill gold">Verified 1 Dec 2026</span></div>
+  <div class="radar" id="saleRadar"></div>
+  <p class="helper">Rule of thumb: buy fashion, footwear and electronics in December — they are the categories that genuinely drop. Hold beauty, kids' wear and home until their own windows later in the month.</p>
+</section>
+<!-- Gifts -->
+<section class="sec wrap" id="gifts">
+  <div class="sec-head"><div><div class="kicker">Who gets what</div><h2>The gift list</h2><p>Every person, one gift, one price, one status. Move a gift from idea to under the tree — the budget below updates itself.</p></div><span class="pill" id="giftTotalPill">₹0 planned</span></div>
+  <div class="list" id="giftList"></div>
+  <form class="inline" id="giftForm">
+    <input type="text" id="gFor" placeholder="For whom? e.g. Amma" required maxlength="30" aria-label="For whom">
+    <input type="text" id="gIdea" placeholder="Gift idea" required maxlength="50" aria-label="Gift idea">
+    <input type="number" id="gPrice" placeholder="Price ₹" min="0" max="100000" required aria-label="Price in rupees">
+    <button class="btn gold" type="submit">Add gift</button>
+  </form>
+  <p class="helper">Statuses: Idea → Bought → Wrapped → Under the tree. Tap the status to move it along. Sample gifts are included to show how it works — remove them any time.</p>
+</section>
+
+<!-- Dinner -->
+<section class="sec wrap" id="dinner">
+  <div class="sec-head"><div><div class="kicker">Christmas dinner</div><h2>The dinner planner</h2><p>Pick one dish per course, tell it how many mouths to feed, and it works out the quantities and the shopping list. Kerala Christmas by default — swap anything.</p></div></div>
+  <div class="split">
+    <div class="card pad">
+      <h3>Build the menu</h3>
+      <p class="small muted">How many people at the table?</p>
