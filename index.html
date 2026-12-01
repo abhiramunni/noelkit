@@ -574,3 +574,81 @@ var COACH = [
   {t:"Then the gift list and dinner", b:"Add every gift and every guest. The gift list tracks idea to under-the-tree, and the dinner planner scales quantities for your table and builds the shopping list."},
   {t:"The budget keeps score", b:"Gifts, decor, dinner and party all feed one budget ring. If a category goes over, it turns terracotta — no lectures, just the number."}
 ];
+/* ================= state ================= */
+function seeds(){
+  return {
+    seenIntro:false, coachDone:false, samples:true,
+    budgetTotal:15000,
+    budgetCats:{gifts:8000, decor:2500, food:3500, party:1000},
+    partySpend:0,
+    doors:{},
+    gifts:[
+      {id:"g1", who:"Amma", idea:"Handloom shawl", price:1499, status:"bought", sample:true},
+      {id:"g2", who:"Appa", idea:"Filter-coffee set", price:899, status:"idea", sample:true},
+      {id:"g3", who:"Best friend", idea:"Board game", price:1299, status:"idea", sample:true},
+      {id:"g4", who:"Colleague", idea:"Desk plant", price:499, status:"wrapped", sample:true}
+    ],
+    decor:[
+      {id:"d1", name:"Artificial tree, 6 ft", price:2500, done:true, sample:true},
+      {id:"d2", name:"Fairy lights, 2 strings", price:600, done:true, sample:true},
+      {id:"d3", name:"Brass star topper", price:250, done:false, sample:true},
+      {id:"d4", name:"Wreath for the door", price:400, done:false, sample:true},
+      {id:"d5", name:"Crib set", price:1200, done:false, sample:true},
+      {id:"d6", name:"Stockings, set of 4", price:300, done:false, sample:true},
+      {id:"d7", name:"Brass candles", price:350, done:true, sample:true},
+      {id:"d8", name:"Table centrepiece", price:500, done:false, sample:true}
+    ],
+    guests:[
+      {id:"p1", name:"Cousin Arjun", brings:"Plum cake", sample:true},
+      {id:"p2", name:"Neighbour Meera", brings:"Kalkals", sample:true}
+    ],
+    menu:{guests:8, picks:{drink:0, starter:0, main:0, rice:0, dessert:0, sweets:0}},
+    shopTicks:{},
+    cardIdx:0
+  };
+}
+var S = load();
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return seeds();
+    var d = JSON.parse(raw);
+    var base = seeds();
+    for(var k in base){ if(d[k] === undefined) d[k] = base[k]; }
+    return d;
+  }catch(e){ return seeds(); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function uid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*999); }
+function inr(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function $(id){ return document.getElementById(id); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("show"); },2600); }
+function dayNow(){ var n=new Date(); return (n.getFullYear()===2026 && n.getMonth()===11) ? n.getDate() : (n>XMAS?25:0); }
+function doorUnlocked(d){ return dayNow() >= d; }
+</script>
+<script>
+"use strict";
+/* ================= derived numbers ================= */
+function giftPlanned(){ return S.gifts.reduce(function(a,g){ return a+g.price; },0); }
+function giftSpent(){ return S.gifts.filter(function(g){ return g.status==="bought"||g.status==="wrapped"||g.status==="tree"; }).reduce(function(a,g){ return a+g.price; },0); }
+function decorSpent(){ return S.decor.filter(function(d){ return d.done; }).reduce(function(a,d){ return a+d.price; },0); }
+function decorPlanned(){ return S.decor.reduce(function(a,d){ return a+d.price; },0); }
+function dinnerCost(){
+  var total=0;
+  COURSES.forEach(function(c){ total += c.dishes[S.menu.picks[c.id]].c; });
+  return total * S.menu.guests;
+}
+function totalSpent(){ return giftSpent() + decorSpent() + dinnerCost() + (S.partySpend||0); }
+function doorsDone(){ return DOORS.filter(function(x){ return S.doors[x.d]; }).length; }
+
+/* ================= countdown ================= */
+function tick(){
+  var now=new Date(), diff=XMAS-now;
+  if(diff<=0){
+    $("cdD").textContent="0"; $("cdH").textContent="0"; $("cdM").textContent="0"; $("cdS").textContent="0";
+    $("cdTitle").textContent="Merry Christmas!";
+    $("cdSub").textContent="Christmas Day is here — the tree is lit, the cake is cut, the gifts are under it. Enjoy it.";
+    return;
+  }
+  var s=Math.floor(diff/1000);
