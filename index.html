@@ -738,3 +738,88 @@ function renderGifts(){
 /* ================= dinner ================= */
 function renderMenu(){
   $("guestCount").textContent=S.menu.guests;
+  $("shopGuests").textContent=S.menu.guests;
+  var box=$("menuCourses"); box.innerHTML="";
+  COURSES.forEach(function(c){
+    var div=document.createElement("div");
+    div.className="course";
+    div.innerHTML="<b>"+esc(c.label)+"</b>";
+    var chips=document.createElement("div");
+    chips.className="chips";
+    c.dishes.forEach(function(dish,idx){
+      var ch=document.createElement("button");
+      ch.type="button"; ch.className="chip"+(S.menu.picks[c.id]===idx?" on":"");
+      ch.innerHTML=esc(dish.n)+"<small>"+inr(dish.c)+" / person</small>";
+      ch.addEventListener("click",function(){ S.menu.picks[c.id]=idx; save(); renderMenu(); renderShop(); renderBudget(); renderStats(); });
+      chips.appendChild(ch);
+    });
+    div.appendChild(chips);
+    box.appendChild(div);
+  });
+  $("dinnerCost").textContent=inr(dinnerCost());
+}
+function renderShop(){
+  var box=$("shopList"); box.innerHTML="";
+  COURSES.forEach(function(c){
+    var dish=c.dishes[S.menu.picks[c.id]];
+    var qty=dish.q*S.menu.guests;
+    var key=c.id;
+    var row=document.createElement("label");
+    row.className="check"+(S.shopTicks[key]?" done":"");
+    row.innerHTML='<input type="checkbox" '+(S.shopTicks[key]?"checked":"")+'><span><b>'+esc(dish.n)+'</b><br><span class="muted">'+esc(c.label)+' · '+qty+' '+esc(dish.u)+' for '+S.menu.guests+' people</span></span>';
+    row.querySelector("input").addEventListener("change",function(e){
+      S.shopTicks[key]=e.target.checked; save(); renderShop();
+    });
+    box.appendChild(row);
+  });
+}
+
+/* ================= decor ================= */
+function renderDecor(){
+  var list=$("decorList"); list.innerHTML="";
+  S.decor.forEach(function(d){
+    var row=document.createElement("label");
+    row.className="card check"+(d.done?" done":"");
+    row.innerHTML='<input type="checkbox" '+(d.done?"checked":"")+'><span><b>'+esc(d.name)+'</b><br><span class="muted">'+inr(d.price)+(d.done?" · done":" · not done yet")+'</span></span>';
+    row.querySelector("input").addEventListener("change",function(e){
+      d.done=e.target.checked; save(); renderAll();
+    });
+    list.appendChild(row);
+  });
+  $("decorTotalPill").textContent=inr(decorSpent())+" spent · "+inr(decorPlanned())+" planned";
+}
+
+/* ================= party ================= */
+function renderParty(){
+  var list=$("guestList"); list.innerHTML="";
+  if(!S.guests.length) list.innerHTML='<p class="muted small">No guests yet — add the first one below.</p>';
+  S.guests.forEach(function(g){
+    var row=document.createElement("div");
+    row.className="dish";
+    row.innerHTML='<span><b>'+esc(g.name)+'</b><br><span class="muted">Bringing: '+esc(g.brings||"—")+'</span></span>';
+    var del=document.createElement("button");
+    del.type="button"; del.className="iconbtn"; del.setAttribute("aria-label","Remove guest "+g.name);
+    del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M9 7V5h6v2m-8 0l1 13h8l1-13"/></svg>';
+    del.addEventListener("click",function(){ S.guests=S.guests.filter(function(x){ return x.id!==g.id; }); save(); renderParty(); });
+    row.appendChild(del);
+    list.appendChild(row);
+  });
+}
+function renderCarols(){
+  var box=$("carolList"); box.innerHTML="";
+  CAROLS.forEach(function(c){
+    var row=document.createElement("div");
+    row.className="carol";
+    row.innerHTML='<span><b>'+esc(c.t)+'</b></span>';
+    var tag=document.createElement("span"); tag.className="lang"; tag.textContent=c.lang;
+    var sp=document.createElement("button");
+    sp.type="button"; sp.className="btn ghost sm"; sp.textContent="Hear it";
+    sp.addEventListener("click",function(){
+      if("speechSynthesis" in window){
+        window.speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(c.line);
+        u.lang=(c.lang==="Malayalam")?"ml-IN":"en-IN";
+        window.speechSynthesis.speak(u);
+      } else { toast("Speech is not available in this browser."); }
+    });
+    var right=document.createElement("span");
