@@ -201,3 +201,85 @@ input[type=number],input[type=text],select,textarea{padding:11px 13px;border:1.5
 /* ---------- modal / coach / toast ---------- */
 .overlay{position:fixed;inset:0;background:rgba(24,16,8,.55);z-index:120;display:none;align-items:center;justify-content:center;padding:18px}
 .overlay.show{display:flex}
+.modal{background:var(--card);border-radius:20px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:24px;box-shadow:var(--shadow);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.96) translateY(8px);opacity:0}}
+.modal h3{font-size:22px}
+.modal .x{float:right}
+.coach-dots{display:flex;gap:6px;margin:16px 0}
+.coach-dots i{width:26px;height:5px;border-radius:99px;background:var(--line)}
+.coach-dots i.on{background:var(--terra)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:150;background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:var(--shadow);transition:transform .3s;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+footer{margin:44px 0 30px;color:var(--muted);font-size:13px;text-align:center}
+footer b{color:var(--ink2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){
+  .doors{grid-template-columns:repeat(4,1fr);gap:9px}
+  .door b{font-size:24px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .split,.split.rev{grid-template-columns:1fr}
+  .guides{grid-template-columns:1fr}
+  .budget-grid{grid-template-columns:1fr}
+  .hero .ph{height:380px}
+  .top-nav{display:none}
+  .sec-head h2{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .ph img,.band img{animation:none}
+  #intro .logo span{animation:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<!-- Intro -->
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="inner">
+    <div class="logo" id="introLogo" aria-label="NoelKit"></div>
+    <div class="tag">Christmas at home, sorted before the rush.</div>
+    <div class="bar"><i id="introBar"></i></div>
+  </div>
+  <button class="skip" id="introSkip" type="button">Skip intro</button>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.2L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.8-.8L12 2z"/></svg></span>
+      <span><b>NoelKit</b><small>Christmas at home</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#advent">Advent</a><a href="#sales">Sale radar</a><a href="#gifts">Gifts</a><a href="#dinner">Dinner</a><a href="#decor">Decor</a><a href="#party">Party</a><a href="#budget">Budget</a>
+    </nav>
+    <button class="btn ghost sm" id="tourBtn" type="button" style="margin-left:auto">Quick tour</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- Hero -->
+<section class="hero">
+  <div class="ph"><img src="noelkit-hero.webp" alt="A warm living room at Christmas — a tree with golden lights, brass star and kraft-wrapped gifts" onerror="this.style.display='none'"></div>
+  <div class="cap"><div class="wrap">
+    <span class="pill gold">Fri 25 Dec 2026 &middot; Christmas Day</span>
+    <h1>Christmas, at home.<br>Sorted before the rush.</h1>
+    <p>One page for the whole season — the countdown, the sales worth waiting for, every gift, the dinner, the decor and the budget. Nothing in your head, everything in one place.</p>
+  </div></div>
+</section>
+
+<!-- Countdown -->
+<section class="count wrap" aria-label="Countdown to Christmas">
+  <div class="card">
+    <div class="nums" role="timer" aria-live="off">
+      <div class="num"><b id="cdD">—</b><span>Days</span></div>
+      <div class="num"><b id="cdH">—</b><span>Hours</span></div>
+      <div class="num"><b id="cdM">—</b><span>Mins</span></div>
+      <div class="num"><b id="cdS">—</b><span>Secs</span></div>
+    </div>
+    <div class="what">
+      <h3 id="cdTitle">Until Christmas morning</h3>
+      <p id="cdSub">Christmas Day is Friday 25 December 2026. The sales start 5 December — the radar below tells you which ones are actually worth your money.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
