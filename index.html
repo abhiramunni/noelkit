@@ -995,3 +995,82 @@ function fallbackCopy(txt){
   var ta=document.createElement("textarea");
   ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
   document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ================= wiring ================= */
+function wire(){
+  document.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click",function(){ $(el.getAttribute("data-close")).classList.remove("show"); });
+  });
+  $("doorDoneBtn").addEventListener("click",function(){
+    if(!currentDoor) return;
+    var d=currentDoor.d;
+    S.doors[d]=!S.doors[d];
+    save(); renderDoors(); renderStats();
+    $("doorModal").classList.remove("show");
+    toast(S.doors[d] ? "Day "+d+" done. Nice — one less thing." : "Day "+d+" marked not done.");
+  });
+  $("openTodayBtn").addEventListener("click",function(){
+    var t=dayNow();
+    if(t<1 || t>24){ toast("Advent runs 1–24 December — come back then!"); return; }
+    openDoor(DOORS[t-1]);
+  });
+  $("giftForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var who=$("gFor").value.trim(), idea=$("gIdea").value.trim(), price=parseInt($("gPrice").value,10);
+    if(!who||!idea||isNaN(price)||price<0) return;
+    S.gifts.push({id:uid("g"), who:who, idea:idea, price:price, status:"idea", sample:false});
+    save(); renderGifts(); renderBudget(); renderStats();
+    e.target.reset(); toast("Gift added for "+who+".");
+  });
+  $("decorForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("dName").value.trim(), price=parseInt($("dPrice").value,10);
+    if(!name||isNaN(price)||price<0) return;
+    S.decor.push({id:uid("d"), name:name, price:price, done:false, sample:false});
+    save(); renderDecor(); renderBudget(); renderStats();
+    e.target.reset(); toast("Decor job added.");
+  });
+  $("partyForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("pName").value.trim(), brings=$("pBrings").value.trim();
+    if(!name) return;
+    S.guests.push({id:uid("p"), name:name, brings:brings, sample:false});
+    save(); renderParty();
+    e.target.reset(); toast(name+" is on the list.");
+  });
+  $("guestMinus").addEventListener("click",function(){
+    if(S.menu.guests>1){ S.menu.guests--; save(); renderMenu(); renderShop(); renderBudget(); renderStats(); }
+  });
+  $("guestPlus").addEventListener("click",function(){
+    if(S.menu.guests<40){ S.menu.guests++; save(); renderMenu(); renderShop(); renderBudget(); renderStats(); }
+  });
+  $("copyShopBtn").addEventListener("click",function(){
+    var lines=["Christmas dinner shopping list — "+S.menu.guests+" people"];
+    COURSES.forEach(function(c){
+      var dish=c.dishes[S.menu.picks[c.id]];
+      lines.push(" - "+dish.n+": "+(dish.q*S.menu.guests)+" "+dish.u);
+    });
+    copyText(lines.join("\n"),"Shopping list copied.");
+  });
+  $("resetShopBtn").addEventListener("click",function(){ S.shopTicks={}; save(); renderShop(); toast("Ticks cleared."); });
+  $("totalBudget").addEventListener("change",function(){
+    var v=parseInt($("totalBudget").value,10);
+    if(!isNaN(v) && v>0){ S.budgetTotal=v; save(); renderBudget(); renderStats(); }
+  });
+  $("partySpend").addEventListener("change",function(){
+    var v=parseInt($("partySpend").value,10);
+    S.partySpend=isNaN(v)?0:Math.max(0,v); save(); renderBudget(); renderStats();
+  });
+  $("copyCardBtn").addEventListener("click",function(){ copyText(CARD_MSGS[S.cardIdx],"Message copied — paste it onto a card."); });
+  $("cardNextBtn").addEventListener("click",function(){ S.cardIdx=(S.cardIdx+1)%CARD_MSGS.length; save(); renderCards(); });
+  $("copySummaryBtn").addEventListener("click",function(){ copyText(summaryText(),"Christmas summary copied."); });
+  $("removeSamplesBtn").addEventListener("click",function(){
+    S.gifts=S.gifts.filter(function(g){ return !g.sample; });
+    S.decor=S.decor.filter(function(d){ return !d.sample; });
+    S.guests=S.guests.filter(function(g){ return !g.sample; });
+    S.samples=false; save(); renderAll();
+    toast("Samples removed — a clean slate.");
+  });
