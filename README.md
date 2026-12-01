@@ -61,3 +61,4 @@ seed maths: gifts planned ₹4,196 / spent ₹1,998; dinner for 8 ₹3,920
 - `noelkit-hero.webp`, `noelkit-flatlay.webp` — photos
 - `qa-test.js` — the jsdom test suite
 - `favicon.svg`, `.nojekyll`, `LICENSE`
+Live verified 1 Dec 2026: https://abhiramunni.github.io/noelkit/ renders — intro, countdown, advent doors, sale radar, gifts, dinner, decor, party and budget all present.
