@@ -1074,3 +1074,33 @@ function wire(){
     S.samples=false; save(); renderAll();
     toast("Samples removed — a clean slate.");
   });
+  $("eraseBtn").addEventListener("click",function(){
+    if(!confirm("Erase everything in NoelKit — gifts, decor, guests, doors, budget? This cannot be undone.")) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    S=seeds(); S.seenIntro=true; S.coachDone=true; save(); renderAll();
+    toast("Erased. Fresh start.");
+  });
+  $("tourBtn").addEventListener("click",showCoach);
+  $("coachNextBtn").addEventListener("click",function(){
+    if(coachStep<COACH.length-1){ coachStep++; renderCoach(); }
+    else closeCoach(true);
+  });
+  $("coachSkipBtn").addEventListener("click",function(){ closeCoach(true); });
+  document.querySelectorAll(".overlay").forEach(function(o){
+    o.addEventListener("click",function(e){ if(e.target===o) o.classList.remove("show"); });
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape") document.querySelectorAll(".overlay.show").forEach(function(o){ o.classList.remove("show"); });
+  });
+}
+
+/* ================= init ================= */
+document.addEventListener("DOMContentLoaded",function(){
+  wire();
+  renderAll();
+  runIntro();
+  setInterval(tick,1000);
+});
+</script>
+</body>
+</html>
