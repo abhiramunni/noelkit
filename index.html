@@ -454,3 +454,51 @@ footer b{color:var(--ink2)}
 </footer>
 
 <!-- Door modal -->
+<div class="overlay" id="doorModal" role="dialog" aria-modal="true" aria-labelledby="doorTitle">
+  <div class="modal">
+    <button class="iconbtn x" data-close="doorModal" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="kicker" id="doorKicker">Day 1 · 1 December</div>
+    <h3 id="doorTitle">—</h3>
+    <p id="doorBody" style="margin-top:10px;color:var(--ink2)"></p>
+    <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+      <button class="btn gold" id="doorDoneBtn" type="button">Mark done</button>
+      <button class="btn ghost" data-close="doorModal" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Coach -->
+<div class="overlay" id="coachModal" role="dialog" aria-modal="true" aria-labelledby="coachTitle">
+  <div class="modal">
+    <div class="kicker">Quick tour</div>
+    <h3 id="coachTitle">—</h3>
+    <p id="coachBody" style="margin-top:10px;color:var(--ink2)"></p>
+    <div class="coach-dots" id="coachDots"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn gold" id="coachNextBtn" type="button">Next</button>
+      <button class="btn ghost" id="coachSkipBtn" type="button">Skip tour</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ================= data ================= */
+var KEY = "noelkit-v1";
+var XMAS = new Date(2026, 11, 25, 0, 0, 0);
+var DOORS = [
+  {d:1, t:"Set your Christmas budget", b:"Open the Budget section and pick one total number for the whole season. Everything else in this app hangs off that number — gifts, decor, food, party."},
+  {d:2, t:"Make the gift list", b:"Write down every person you need a gift for, even if you have no idea what to buy yet. A list with blanks beats a list that lives in your head."},
+  {d:3, t:"Check the sale radar", b:"Nykaa Fashion's Pink Friday sale is live right now (30 Nov – 9 Dec). If a gift is fashion or beauty, this is the week to buy it."},
+  {d:4, t:"Order the plum cake ingredients", b:"Dried fruit, nuts, candied peel, rum or grape juice for soaking. Soak the fruit tonight — it needs days, and the cake needs weeks."},
+  {d:5, t:"Flipkart Buy Buy starts today", b:"Flipkart's Buy Buy 2026 sale starts today (early access was yesterday for Plus/BLACK members). 10% instant discount on HDFC Bank credit cards — terms apply, check the store."},
+  {d:6, t:"Buy the tree — or bring it down", b:"Artificial tree from the loft, or a new one from the shops. Check the stand, the lights and the star before the weekend rush."},
+  {d:7, t:"String the lights", b:"Test every bulb before you climb anything. One dead string is a five-minute fix now and a two-hour job on the 24th."},
+  {d:8, t:"Write the Christmas cards", b:"Cards take longer than you think and the post takes longer still. Write them tonight, send them tomorrow."},
+  {d:9, t:"Bake the plum cake", b:"Today is the day. A plum cake baked now has two full weeks to mature — that is what makes it taste like Christmas instead of like a fruit loaf."},
+  {d:10, t:"Wrap one gift", b:"Just one. The pile starts with one wrapped box, and the rest feels less impossible after it."},
+  {d:11, t:"Plan the Christmas dinner", b:"Use the Dinner Planner below. Pick one dish per course, count the mouths, and let it build the shopping list."},
+  {d:12, t:"Buy the crib set", b:"If you do not have one, today is a good day — shops still have the full range, and you want it up by the 18th."},
+  {d:13, t:"Pick the carols", b:"Six English, two Malayalam — they are in the Party section. One practice sing-along now saves an awkward silence on the 24th."},
+  {d:14, t:"Confirm who's coming", b:"Send the dinner invites today. Ask what each person is bringing — nobody should cook everything."},
