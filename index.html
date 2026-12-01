@@ -332,3 +332,63 @@ footer b{color:var(--ink2)}
     <div class="card pad">
       <h3>Build the menu</h3>
       <p class="small muted">How many people at the table?</p>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+        <div class="stepper"><button type="button" id="guestMinus" aria-label="Fewer guests">−</button><span id="guestCount">8</span><button type="button" id="guestPlus" aria-label="More guests">+</button></div>
+        <span class="small muted">guests · quantities scale automatically</span>
+      </div>
+      <div id="menuCourses"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+        <span class="small"><b>Dinner estimate</b><br><span class="muted">at today's rough prices</span></span>
+        <b class="serif" style="font-size:24px" id="dinnerCost">₹0</b>
+      </div>
+    </div>
+    <div class="card pad">
+      <h3>Shopping list</h3>
+      <p class="small muted">Generated from your menu, for <b id="shopGuests">8</b> people. Tick things off as you buy them.</p>
+      <div id="shopList" style="margin-top:10px"></div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn sm" id="copyShopBtn" type="button">Copy shopping list</button>
+        <button class="btn ghost sm" id="resetShopBtn" type="button">Reset ticks</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Photo band -->
+<section class="wrap">
+  <div class="band">
+    <img src="noelkit-flatlay.webp" alt="Christmas dinner table flat-lay — plum cake on a brass plate, cinnamon, dried oranges, candles and wrapped gifts" onerror="this.style.display='none'" loading="lazy">
+    <div class="cap2"><h3>The quiet infrastructure of Christmas</h3><p>Plum cake by 10 December, crib up by the 18th, table laid the night before. The rest is just showing up.</p></div>
+  </div>
+</section>
+
+<!-- Decor -->
+<section class="sec wrap" id="decor">
+  <div class="sec-head"><div><div class="kicker">Tree, lights, crib</div><h2>The decor checklist</h2><p>What to put up, what it roughly costs, and what's already done. Tick a job when it's finished — the total spent feeds straight into your budget.</p></div><span class="pill" id="decorTotalPill">₹0 spent</span></div>
+  <div class="list" id="decorList" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>
+  <form class="inline" id="decorForm">
+    <input type="text" id="dName" placeholder="Decor job, e.g. Door wreath" required maxlength="40" aria-label="Decor job">
+    <input type="number" id="dPrice" placeholder="Cost ₹" min="0" max="100000" required aria-label="Cost in rupees">
+    <button class="btn gold" type="submit">Add decor job</button>
+  </form>
+</section>
+
+<!-- Party -->
+<section class="sec wrap" id="party">
+  <div class="sec-head"><div><div class="kicker">Christmas Eve &amp; the day</div><h2>The party planner</h2><p>Who's coming, who's bringing what, and what you'll sing. Add guests, assign a dish, and keep the carols ready.</p></div></div>
+  <div class="split rev">
+    <div class="card pad">
+      <h3>Guests &amp; potluck</h3>
+      <p class="small muted">Nobody should cook everything. Share the table.</p>
+      <div id="guestList" style="margin-top:10px"></div>
+      <form class="inline" id="partyForm">
+        <input type="text" id="pName" placeholder="Guest name" required maxlength="30" aria-label="Guest name">
+        <input type="text" id="pBrings" placeholder="Bringing… e.g. Plum cake" maxlength="40" aria-label="Bringing">
+        <button class="btn gold" type="submit">Add guest</button>
+      </form>
+    </div>
+    <div class="card pad">
+      <h3>Carols, ready to sing</h3>
+      <p class="small muted">Six in English, two in Malayalam. Tap the speaker to hear how a line goes — your browser reads it aloud.</p>
+      <div id="carolList" style="margin-top:8px"></div>
+      <h3 style="margin-top:20px">Three games that work</h3>
