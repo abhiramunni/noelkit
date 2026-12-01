@@ -101,3 +101,50 @@ header.top{position:sticky;top:0;z-index:60;background:rgba(250,243,231,.92);bac
 <body>
 <style>
 /* ---------- advent doors ---------- */
+.doors{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+.door{position:relative;aspect-ratio:1/1.05;border-radius:16px;border:1.5px solid var(--line);background:linear-gradient(160deg,#fffdf7,#f6ecd6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
+.door:hover:not(:disabled){transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--bronze2)}
+.door:disabled{cursor:not-allowed;opacity:.75}
+.door b{font-family:'Fraunces',serif;font-size:30px;line-height:1;color:var(--terra2)}
+.door span{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:0 6px}
+.door.opened{background:linear-gradient(160deg,#33513a,#243b2a);border-color:#33513a}
+.door.opened b,.door.opened span{color:#f3e8d3}
+.door.opened::after{content:"Done";position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#e8a33d;color:#241a12;padding:3px 7px;border-radius:99px}
+.door.locked{background:repeating-linear-gradient(45deg,#f6ecd6,#f6ecd6 10px,#f1e2c6 10px,#f1e2c6 20px)}
+.door.locked b{color:#b39a7a}
+.door.today{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,163,61,.35)}
+.door.today::before{content:"Today";position:absolute;top:8px;left:8px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--terra);color:#fff8ea;padding:3px 7px;border-radius:99px}
+.advent-note{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.ringwrap{display:flex;align-items:center;gap:12px}
+.ring{width:64px;height:64px;flex:none}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:#eadfc8}
+.ring .fg{stroke:#c05f33;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .5s}
+/* ---------- sale radar ---------- */
+.radar{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.sale{flex:0 0 268px;scroll-snap-align:start;padding:18px}
+.sale .store{font-family:'Fraunces',serif;font-size:19px;font-weight:600}
+.sale .dates{font-size:13px;font-weight:700;color:var(--terra2);margin-top:2px}
+.sale p{font-size:13.5px;color:var(--ink2);margin-top:8px}
+.sale .tag{margin-top:12px}
+/* ---------- lists & forms ---------- */
+.list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.row{display:flex;gap:14px;align-items:center;padding:14px 16px;flex-wrap:wrap}
+.row .grow{flex:1;min-width:180px}
+.row .grow b{font-size:15.5px}
+.row .grow p{font-size:13px;color:var(--muted);margin-top:2px}
+.status{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);white-space:nowrap}
+.status.bought{background:#e6efe7;color:var(--pine);border-color:#cfe0d2}
+.status.wrapped{background:#fbeecf;color:#8a5a12;border-color:#ecd9a8}
+.status.tree{background:#33513a;color:#f3e8d3;border-color:#33513a}
+form.inline{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+form.inline input,form.inline select{flex:1;min-width:130px;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+form.inline input:focus,form.inline select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin:12px 0 5px}
+input[type=number],input[type=text],select,textarea{padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);width:100%}
+.check{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:#a34d28;margin-top:2px;flex:none;cursor:pointer}
+.check b{font-size:15px}
+.check p{font-size:13px;color:var(--muted)}
+.check.done{opacity:.62}
+.check.done b{text-decoration:line-through}
