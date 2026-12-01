@@ -52,3 +52,52 @@ a{color:var(--bronze)}
 #intro.hide{opacity:0;pointer-events:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
 #intro .inner{position:relative;z-index:2;padding:20px}
+#intro .logo{font-family:'Fraunces',serif;font-size:clamp(52px,11vw,96px);font-weight:700;letter-spacing:.01em;line-height:1}
+#intro .logo span{display:inline-block;opacity:0;transform:translateY(24px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#intro .tag{margin-top:14px;font-size:clamp(15px,2.6vw,19px);color:#e8c98f;opacity:0;animation:fadein .8s .9s forwards}
+#intro .bar{width:min(280px,70vw);height:4px;background:rgba(255,255,255,.18);border-radius:99px;margin:30px auto 0;overflow:hidden}
+#intro .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8a33d,#c05f33);border-radius:99px;transition:width .2s}
+#intro .skip{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#f7ead0;padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600}
+@keyframes fadein{to{opacity:1}}
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:60;background:rgba(250,243,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#d99a2b,#a34d28);display:flex;align-items:center;justify-content:center;flex:none}
+.brand .mark svg{width:22px;height:22px;stroke:#fff8ea;fill:none;stroke-width:1.8}
+.brand b{font-family:'Fraunces',serif;font-size:21px}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.top-nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top-nav a{font-size:13.5px;font-weight:600;color:var(--ink2);text-decoration:none;padding:8px 11px;border-radius:9px}
+.top-nav a:hover{background:#f3e8d3;color:var(--ink)}
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:0 0 28px 28px;overflow:hidden;background:#241a12}
+.hero .ph{position:relative;height:460px;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.12) translateY(-12px)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.15) 0%,rgba(20,12,6,.05) 45%,rgba(20,12,6,.62) 100%)}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fdf6e7;padding:26px 0 30px}
+.hero .cap h1{font-size:clamp(34px,6vw,56px);font-weight:600;max-width:640px}
+.hero .cap p{margin-top:10px;font-size:16.5px;color:#f3e2c2;max-width:560px}
+.count{margin-top:-58px;position:relative;z-index:3}
+.count .card{padding:20px 22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.count .nums{display:flex;gap:10px;flex:1;min-width:280px}
+.num{flex:1;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 4px}
+.num b{display:block;font-family:'Fraunces',serif;font-size:30px;line-height:1;color:var(--terra2)}
+.num span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.count .what{flex:1;min-width:240px}
+.count .what h3{font-size:19px}
+.count .what p{font-size:14px;color:var(--muted);margin-top:4px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.stat{padding:16px 18px}
+.stat b{font-family:'Fraunces',serif;font-size:26px;display:block;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.stat .bar{height:6px;background:var(--paper2);border-radius:99px;margin-top:10px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:linear-gradient(90deg,#e8a33d,#c05f33);border-radius:99px}
+</style>
+</head>
+<body>
+<style>
+/* ---------- advent doors ---------- */
