@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoelKit — Christmas at Home, Sorted</title>
+<meta name="description" content="NoelKit plans your Indian Christmas at home: advent countdown, December sale radar, gift list, dinner menu, decor, party and budget — all on one page, saved on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf3e7; --paper2:#f3e8d3; --card:#fffdf7; --ink:#241a12; --ink2:#5d4c3a;
+  --muted:#8a7661; --line:#e7d9bf; --bronze:#a06a2c; --bronze2:#c08a3e; --gold:#e8a33d;
+  --terra:#c05f33; --terra2:#a34d28; --pine:#33513a; --pine2:#243b2a; --cream:#fdf8ee;
+  --shadow:0 10px 30px rgba(36,26,18,.10); --shadow2:0 4px 14px rgba(36,26,18,.08);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;line-height:1.12}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px}
+a{color:var(--bronze)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#f3e8d3;color:var(--bronze);border:1px solid var(--line)}
+.pill.green{background:#e6efe7;color:var(--pine);border-color:#cfe0d2}
+.pill.red{background:#fbe9e2;color:var(--terra2);border-color:#f2c9b8}
+.pill.gold{background:#fbeecf;color:#8a5a12;border-color:#ecd9a8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;padding:12px 18px;font-weight:700;font-size:15px;background:var(--ink);color:var(--cream);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow2)}
+.btn:active{transform:translateY(0)}
+.btn.gold{background:linear-gradient(135deg,#d99a2b,#b97a1e);color:#fff8ea}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.terra{background:var(--terra);color:#fff8ea}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn.block{width:100%}
+.iconbtn{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.iconbtn svg{width:18px;height:18px;stroke:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow2)}
+.sec{padding:34px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:6px}
+.sec-head h2{font-size:28px;font-weight:600}
+.sec-head p{color:var(--muted);max-width:560px;font-size:14.5px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
+.helper{color:var(--muted);font-size:14px;margin-top:4px}
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 100% at 50% 0%,#3a2a18 0%,#241a12 55%,#160f08 100%);color:#f7ead0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity .6s}
+#intro.hide{opacity:0;pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro .inner{position:relative;z-index:2;padding:20px}
