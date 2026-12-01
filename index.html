@@ -392,3 +392,65 @@ footer b{color:var(--ink2)}
       <p class="small muted">Six in English, two in Malayalam. Tap the speaker to hear how a line goes — your browser reads it aloud.</p>
       <div id="carolList" style="margin-top:8px"></div>
       <h3 style="margin-top:20px">Three games that work</h3>
+      <p class="small muted" style="margin-top:6px">1. <b>Secret Santa draw</b> — names in a bowl, one gift each, ₹500 cap.<br>2. <b>Wrap race</b> — wrap a gift one-handed, fastest wins.<br>3. <b>Christmas quiz</b> — 10 questions, loser does the dishes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Budget -->
+<section class="sec wrap" id="budget">
+  <div class="sec-head"><div><div class="kicker">The whole season, in rupees</div><h2>The Christmas budget</h2><p>Set one total, split it four ways. Spent comes from your gift list, decor ticks and dinner estimate — party spend is yours to log.</p></div></div>
+  <div class="card pad">
+    <div class="budget-grid">
+      <div style="text-align:center">
+        <svg class="bigring" viewBox="0 0 220 220" role="img" aria-label="Budget used"><circle class="bg" cx="110" cy="110" r="92"></circle><circle class="fg" id="budgetRing" cx="110" cy="110" r="92" stroke-dasharray="578" stroke-dashoffset="578"></circle><text x="110" y="104" text-anchor="middle" font-size="30" font-weight="700" fill="#241a12" id="budgetPct">0%</text><text x="110" y="130" text-anchor="middle" font-size="13" fill="#8a7661">of budget used</text></svg>
+        <p style="margin-top:10px"><b class="serif" style="font-size:20px" id="budgetSpentLine">₹0 of ₹15,000</b><br><span class="small muted" id="budgetLeftLine">₹15,000 left</span></p>
+      </div>
+      <div>
+        <label class="f" for="totalBudget">Total Christmas budget (₹)</label>
+        <input type="number" id="totalBudget" min="1000" max="500000" step="500" value="15000">
+        <div id="budgetCats" style="margin-top:8px"></div>
+        <label class="f" for="partySpend">Party spend so far (₹) — food, drinks, extras you paid for</label>
+        <input type="number" id="partySpend" min="0" max="200000" step="100" value="0">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Guides -->
+<section class="sec wrap" id="guides">
+  <div class="sec-head"><div><div class="kicker">Plain-language guides</div><h2>Good to know</h2><p>Tap a card — the short version of what usually goes wrong, and how to avoid it.</p></div></div>
+  <div class="guides" id="guideGrid"></div>
+</section>
+
+<!-- Card writer -->
+<section class="sec wrap" id="cards">
+  <div class="sec-head"><div><div class="kicker">Say it properly</div><h2>The card writer</h2><p>Three messages that actually sound like a person wrote them. Pick one, tweak it, copy it onto a card or into a message.</p></div></div>
+  <div class="card pad">
+    <div class="chips" id="cardChips" role="tablist" aria-label="Card messages"></div>
+    <p id="cardText" style="font-family:'Fraunces',serif;font-size:19px;line-height:1.5;margin-top:16px"></p>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn gold sm" id="copyCardBtn" type="button">Copy message</button>
+      <button class="btn ghost sm" id="cardNextBtn" type="button">Try another</button>
+    </div>
+  </div>
+</section>
+
+<!-- Settings -->
+<section class="sec wrap" id="settings">
+  <div class="card pad" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+    <div><h3 style="font-size:19px">Your data, your device</h3><p class="small muted" style="margin-top:4px">Everything is saved in this browser only — no account, no server. Copy a summary, clear the samples, or start over.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn sm" id="copySummaryBtn" type="button">Copy my Christmas summary</button>
+      <button class="btn ghost sm" id="removeSamplesBtn" type="button">Remove samples</button>
+      <button class="btn terra sm" id="eraseBtn" type="button">Erase everything</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><b>NoelKit</b> — built for one household's Christmas, December 2026. Sale dates checked 1 Dec 2026; prices are rough guides, not quotes. Merry Christmas.</p>
+</footer>
+
+<!-- Door modal -->
